@@ -1,0 +1,302 @@
+{
+  "exemplo": false,
+  "previa": true,
+  "nome": "Barbearia Vila Branca",
+  "nomeCurto": "Vila Branca",
+  "sigla": "VB",
+  "cidade": "Solânea",
+  "uf": "PB",
+  "bairro": "Centro",
+  "endereco": "R. Dionísio Rodrigues da Costa, 99 - Centro, Solânea - PB",
+  "whatsapp": "5583991803325",
+  "instagram": "barbeariavilabranca",
+  "agendamento": "https://sites.appbarber.com.br/barbeariavilabr-6fnx",
+  "logo": "/fotos/logo.png",
+  "desde": 2014,
+  "nota": "5,0",
+  "avaliacoes": 128,
+  "titulo": "Barbearia Vila Branca",
+  "subtitulo": "Corte, barba e tratamentos para homens, mulheres e crianças no Centro de Solânea. Você marca pelo celular, chega no seu horário e é atendido sem fila.",
+  "chamada": "a melhor barbearia de Solânea",
+  "fotos": {
+    "hero": "/fotos/capa.jpg",
+    "estudio": "/fotos/ze-vaqueiro.jpg",
+    "detalhe": "/fotos/servico-barba.jpg",
+    "ambiente": "/fotos/salao.jpg",
+    "contato": "/fotos/corte.jpg"
+  },
+  "fotoCapaPosicao": "50% 0%",
+  "fotoCapaAlt": "Barbeiro da Barbearia Vila Branca na cadeira do salão, com a placa da marca na parede",
+  "videoCasa": {
+    "src": "/videos/atendimentos.mp4",
+    "capa": "/fotos/atendimentos-capa.jpg",
+    "legenda": "Atendimentos na Barbearia Vila Branca"
+  },
+  "galeria": [
+    "/fotos/salao.jpg",
+    "/fotos/corte.jpg",
+    "/fotos/cadeira.jpg"
+  ],
+  "modalidades": [
+    {
+      "nome": "Corte",
+      "texto": "Na tesoura, na máquina ou os dois. O acabamento na tesoura é o que os clientes mais elogiam.",
+      "preco": "R$ 40",
+      "tempo": "30 min",
+      "foto": "/fotos/servico-corte.jpg",
+      "icone": "tesoura"
+    },
+    {
+      "nome": "Barba premium",
+      "texto": "Desenho, toalha quente e navalha. Acabamento limpo, sem irritar a pele.",
+      "preco": "R$ 40",
+      "tempo": "30 min",
+      "foto": "/fotos/servico-barba.jpg",
+      "icone": "navalha"
+    },
+    {
+      "nome": "Corte e barba",
+      "texto": "O combo para sair pronto, cabelo e barba no mesmo horário.",
+      "preco": "R$ 80",
+      "tempo": "60 min",
+      "foto": "/fotos/servico-corte-barba.jpg",
+      "icone": "estrela"
+    },
+    {
+      "nome": "Experiência Vila Branca",
+      "texto": "Corte, barba, limpeza de pele, hidratação, sobrancelha e finalização. Para sair renovado.",
+      "preco": "R$ 150",
+      "tempo": "90 min",
+      "foto": "/fotos/servico-experiencia.jpg",
+      "icone": "coroa",
+      "posicao": "50% 72%"
+    }
+  ],
+  "tabela": [
+    {
+      "nome": "Corte",
+      "preco": "R$ 40",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Corte premium",
+      "preco": "R$ 70",
+      "tempo": "40 min"
+    },
+    {
+      "nome": "Corte infantil",
+      "preco": "R$ 40",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Corte e barba",
+      "preco": "R$ 80",
+      "tempo": "60 min"
+    },
+    {
+      "nome": "Corte e limpeza de pele (promoção)",
+      "preco": "R$ 70",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Barba premium",
+      "preco": "R$ 40",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Acabamento / pezinho",
+      "preco": "R$ 20",
+      "tempo": "10 min"
+    },
+    {
+      "nome": "Camuflagem de cabelo ou barba",
+      "preco": "R$ 35",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Luzes",
+      "preco": "R$ 70",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Nevou",
+      "preco": "R$ 90",
+      "tempo": "60 min"
+    },
+    {
+      "nome": "Botox capilar",
+      "preco": "R$ 105",
+      "tempo": "60 min"
+    },
+    {
+      "nome": "Selagem",
+      "preco": "R$ 105",
+      "tempo": "60 min"
+    },
+    {
+      "nome": "Hidratação premium",
+      "preco": "R$ 35",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Limpeza de pele premium",
+      "preco": "R$ 35",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Sobrancelha na pinça",
+      "preco": "R$ 25",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Sobrancelha na navalha",
+      "preco": "R$ 15",
+      "tempo": "10 min"
+    },
+    {
+      "nome": "Depilação de orelha e nariz",
+      "preco": "R$ 20",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Penteado",
+      "preco": "R$ 30",
+      "tempo": "30 min"
+    },
+    {
+      "nome": "Experiência Vila Branca",
+      "preco": "R$ 150",
+      "tempo": "90 min"
+    },
+    {
+      "nome": "Consultoria de visagismo",
+      "preco": "R$ 350",
+      "tempo": "120 min"
+    }
+  ],
+  "diferenciais": [
+    "Atendimento com hora marcada",
+    "Ambiente climatizado",
+    "Wi-Fi e estacionamento",
+    "Acessibilidade e atendimento infantil"
+  ],
+  "curso": {
+    "titulo": "Quer aprender a profissão?",
+    "texto": "Para quem quer virar barbeiro profissional. As aulas são na própria barbearia, com os diferentes estilos de corte. Vagas limitadas: chame no WhatsApp para saber da próxima turma.",
+    "topicos": [
+      {
+        "titulo": "Degradê e Fade",
+        "desc": "Low fade, mid fade, high fade e taper fade com transição limpa."
+      },
+      {
+        "titulo": "Corte na tesoura",
+        "desc": "Corte social, texturização, caimento natural e acabamento."
+      },
+      {
+        "titulo": "Barba e navalha",
+        "desc": "Desenho, alinhamento preciso, toalha quente e cuidado com a pele."
+      },
+      {
+        "titulo": "Visagismo aplicado",
+        "desc": "Como adaptar corte e barba ao formato de rosto de cada cliente."
+      },
+      {
+        "titulo": "Acabamento e pezinho",
+        "desc": "Contornos com máquina, finalização e uso certo de produtos."
+      },
+      {
+        "titulo": "Prática na barbearia",
+        "desc": "Aulas presenciais na cadeira, atendimento e rotina profissional."
+      }
+    ],
+    "video": "/videos/curso.mp4",
+    "capa": "/fotos/curso-capa.jpg",
+    "mensagem": "Oi! Vi o site da Barbearia Vila Branca e quero saber do curso de barbeiro.",
+    "fotos": [
+      "/fotos/reino-3.jpg",
+      "/fotos/reino-1.jpg"
+    ],
+    "eventoLegenda": "Formação em visagismo e atualização constante em técnicas avançadas de barbearia, com participação em eventos como o Reino Experience em Natal - RN."
+  },
+  "pagamento": [
+    "Pix",
+    "dinheiro",
+    "cartão de crédito e débito"
+  ],
+  "horarios": [
+    {
+      "dias": "Segunda a sexta",
+      "horas": "8h às 20h"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "8h às 18h"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "Fechado"
+    }
+  ],
+  "linkAvaliacoes": "https://www.google.com/maps/place/Barbearia+Vila+Branca/@-6.7566069,-35.6605212,17z/data=!4m8!3m7!1s0x7adc5e4e945df05:0xfb2b2f4ff6742c07!8m2!3d-6.7566069!4d-35.6605212!9m1!1b1!16s%2Fg%2F11f08mh3w9",
+  "depoimentos": [
+    {
+      "nome": "Izaias Júnior",
+      "foto": "/fotos/avaliacoes/izaias-junior.jpg",
+      "link": "https://www.google.com/maps/contrib/100687864370877189917/reviews?hl=pt-BR",
+      "texto": "Ótimo local, música aconchegante, corte de cabelo e barba muito bem realizado. Qualidade mil."
+    },
+    {
+      "nome": "Márcia Pereira",
+      "foto": "/fotos/avaliacoes/marcia-pereira.jpg",
+      "link": "https://www.google.com/maps/contrib/105657832069084974597/reviews?hl=pt-BR",
+      "texto": "Perfeito. Pontualidade, simpatia, lugar climatizado, decoração de bom gosto, bom preço e competência profissional."
+    },
+    {
+      "nome": "Antonio Targino",
+      "foto": "/fotos/avaliacoes/antonio-targino.jpg",
+      "link": "https://www.google.com/maps/contrib/107670230068872154561/reviews?hl=pt-BR",
+      "texto": "Muito bem atendido, barbearia com hora marcada, Jeferson me atendeu e fez minha barba muito bem. Saí extremamente satisfeito."
+    },
+    {
+      "nome": "Emanoel Medeiros",
+      "foto": "/fotos/avaliacoes/emanoel-medeiros.jpg",
+      "link": "https://www.google.com/maps/contrib/115999200062377231067/reviews?hl=pt-BR",
+      "texto": "Barbearia nota 10, atendimento de qualidade. A melhor da região do brejo paraibano."
+    },
+    {
+      "nome": "Matheus Adiel ._.",
+      "foto": "/fotos/avaliacoes/matheus-adiel.jpg",
+      "link": "https://www.google.com/maps/contrib/106424773689005917591/reviews?hl=pt-BR",
+      "texto": "Recomendo demais! Lugar extremamente organizado, todos bem atenciosos e serviço de muita qualidade!"
+    },
+    {
+      "nome": "Leonardo Dos Anjos",
+      "foto": "/fotos/avaliacoes/leonardo-dos-anjos.jpg",
+      "link": "https://www.google.com/maps/contrib/108993690570325757024/reviews?hl=pt-BR",
+      "texto": "Corte na tesoura o diferencial, atendimento personalizado. Indico e recomendo..."
+    }
+  ],
+  "faq": [
+    {
+      "p": "Como marco horário?",
+      "r": "Pela agenda online: você escolhe o serviço, o dia e o horário livre, direto do celular. Se preferir, chame no WhatsApp."
+    },
+    {
+      "p": "Atende mulher?",
+      "r": "Atende. Além do corte, tem luzes, hidratação, selagem, botox capilar, limpeza de pele e sobrancelha. É só marcar pela agenda ou chamar no WhatsApp."
+    },
+    {
+      "p": "Atende criança?",
+      "r": "Atende. O corte infantil custa R$ 40 e é feito com calma, no tempo da criança."
+    },
+    {
+      "p": "Quais as formas de pagamento?",
+      "r": "Pix, dinheiro e cartão de crédito ou débito."
+    },
+    {
+      "p": "Abre no domingo?",
+      "r": "Não. De segunda a sexta, das 8h às 20h, e no sábado, das 8h às 18h."
+    }
+  ],
+  "heroSub": "Corte, barba e tratamentos para homens, mulheres e crianças. Você marca pelo celular, chega no seu horário e é atendido sem fila."
+}

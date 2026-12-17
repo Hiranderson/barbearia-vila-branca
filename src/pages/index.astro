@@ -1,0 +1,686 @@
+---
+import "../styles/global.css";
+import e from "../data/estudio.json";
+
+// Todas as fotos do site são ativos reais locais
+const foto = (url: string) => url;
+
+const wa = (texto: string) => `https://wa.me/${e.whatsapp}?text=${encodeURIComponent(texto)}`;
+const waHorario = wa(`Oi! Vi o site da ${e.nome} e quero marcar um horário.`);
+const anos = e.desde ? new Date().getFullYear() - e.desde : 0;
+const mapa = `https://www.google.com/maps?q=${encodeURIComponent(e.endereco)}&output=embed`;
+const rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.nome + " " + e.endereco)}`;
+const chamada = (e as any).chamada || `em ${e.cidade}`;
+const x = e as any;
+const agenda = x.agendamento || waHorario;
+const ext = x.agendamento ? { target: "_blank", rel: "noopener" } : {};
+const galeria: string[] = x.galeria?.length === 3 ? x.galeria : [e.fotos.ambiente, e.fotos.estudio, e.fotos.detalhe];
+const local = e.bairro && e.bairro !== e.cidade ? `${e.bairro}, ${e.cidade}` : e.cidade;
+
+// Ícones autorais com traço uniforme
+const icones: Record<string, string> = {
+  tesoura: '<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 16 20 4M15.9 16 4 4"/>',
+  navalha: '<path d="M3 17 15 5l4 4-9 9H3z"/><path d="M15 5l2-2 4 4-2 2"/>',
+  coroa: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+  estrela: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+};
+const icone = (n: string) => icones[n] || icones.tesoura;
+const googleG = '<path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c1-2.9 3.7-5 6.8-5z"/>';
+const marquee = [...e.modalidades.map((m) => m.nome), ...e.diferenciais.slice(0, 2)];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {(e as any).previa && <meta name="robots" content="noindex, nofollow" />}
+  <title>{e.nome} - {chamada} | {e.bairro} de {e.cidade}</title>
+  <meta name="description" content={`${e.subtitulo} ${e.endereco}.`} />
+  <meta property="og:title" content={e.nome} />
+  <meta property="og:description" content={`${e.nome} - ${chamada}`} />
+  <meta property="og:image" content={foto(e.fotos.hero)} />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org", "@type": "BarberShop", name: e.nome,
+    address: e.endereco, telephone: "+" + e.whatsapp, image: foto(e.fotos.hero),
+    aggregateRating: { "@type": "AggregateRating", ratingValue: e.nota.replace(",", "."), reviewCount: e.avaliacoes },
+  })} />
+</head>
+
+<body class="bg-preto text-osso">
+  <!-- Abertura: logo + ferramentas de barbeiro, dura cerca de 2,7 s e some sozinha -->
+  <div id="abertura" aria-hidden="true">
+    <div class="abertura-miolo">
+      {x.logo && <img src={x.logo} alt="" width="120" height="120" class="abertura-logo" />}
+      <p class="abertura-nome display">{e.nome}</p>
+      <div class="abertura-icones">
+        {["tesoura", "navalha", "estrela", "coroa"].map((n, i) => (
+          <svg viewBox="0 0 24 24" style={`--i:${i}`} set:html={icone(n)} />
+        ))}
+      </div>
+      <div class="abertura-barra"><span></span></div>
+    </div>
+  </div>
+  {e.exemplo && (
+    <div class="relative z-50 bg-vermelho px-4 py-1.5 text-center text-[11px] tracking-wide text-osso">
+      Modelo de exemplo: dados fictícios. Trocar em src/data/estudio.json antes de enviar.
+    </div>
+  )}
+
+  <!-- Topo com fundo sólido para não sobrepor o barbeiro na hero -->
+  <header id="topo" class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-preto/95 backdrop-blur transition-colors duration-300">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-10">
+      <a href="#inicio" class="display flex items-center gap-3 text-[1.35rem] tracking-[0.12em] sm:text-[1.6rem]">
+        {x.logo && <img src={x.logo} alt={`Logo da ${e.nome}`} width="46" height="46" fetchpriority="high" class="h-11 w-auto sm:h-12" />}
+        <span class="hidden sm:inline">{e.nome}</span>
+      </a>
+      <div class="hidden items-center gap-8 text-[11px] uppercase tracking-[0.22em] text-cinza-claro lg:flex">
+        <a href="#servicos" class="transition hover:text-vermelho">Serviços</a>
+        <a href="#avaliacoes" class="transition hover:text-vermelho">Avaliações</a>
+        <a href="#casa" class="transition hover:text-vermelho">A casa</a>
+        <a href="#horarios" class="transition hover:text-vermelho">Horários</a>
+        {x.curso && <a href="#curso" class="transition hover:text-vermelho">Curso</a>}
+      </div>
+      <div class="flex items-center gap-3">
+        <a href={agenda} {...ext} class="whitespace-nowrap border border-vermelho bg-vermelho/10 px-4 py-2.5 text-[10px] uppercase tracking-[0.22em] text-osso transition hover:bg-vermelho sm:px-6 sm:py-3 sm:text-[11px]">Marcar horário</a>
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir navegação"
+          class="inline-flex size-10 items-center justify-center border border-white/25 text-osso transition hover:border-vermelho hover:text-vermelho lg:hidden">
+          <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div id="menu-mobile" class="hidden border-t border-white/15 bg-preto/98 px-5 py-6 backdrop-blur lg:hidden">
+      <div class="flex flex-col gap-4 text-xs uppercase tracking-[0.22em] text-osso-2">
+        <a href="#servicos" class="py-1.5 transition hover:text-vermelho">Serviços</a>
+        <a href="#avaliacoes" class="py-1.5 transition hover:text-vermelho">Avaliações</a>
+        <a href="#casa" class="py-1.5 transition hover:text-vermelho">A casa</a>
+        <a href="#horarios" class="py-1.5 transition hover:text-vermelho">Horários</a>
+        {x.curso && <a href="#curso" class="py-1.5 transition hover:text-vermelho">Curso</a>}
+        <a href={agenda} {...ext} class="btn-primario mt-2 w-full"><span>Agendar horário</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="progresso-leitura" id="progresso-leitura" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Capa: foto real colorida que se funde no fundo escuro, texto em duas linhas por cima -->
+    <section id="inicio" class="relative isolate overflow-hidden bg-preto pt-[74px]">
+      <div class="absolute inset-x-0 bottom-0 top-[74px] -z-10 overflow-hidden lg:left-auto lg:w-[54%]">
+        <img src={foto(e.fotos.hero)}
+          alt={x.fotoCapaAlt || `Barbeiro da ${e.nome}`}
+          width="772" height="830"
+          class="hero-media foto-real size-full object-cover"
+          style={`object-position: ${x.fotoCapaPosicao || "center"}`}
+          fetchpriority="high" />
+        <!-- celular: escurece de baixo para cima, onde fica o texto -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_top,#0a0a0a_0%,#0a0a0a_30%,rgb(10_10_10/0.72)_52%,rgb(10_10_10/0.1)_78%,rgb(10_10_10/0.25)_100%)] lg:hidden"></div>
+        <!-- computador: a foto nasce do preto pela esquerda, sem corte seco -->
+        <div class="absolute inset-0 hidden bg-[linear-gradient(90deg,#0a0a0a_0%,rgb(10_10_10/0.88)_16%,rgb(10_10_10/0.4)_40%,rgb(10_10_10/0)_68%)] lg:block"></div>
+        <div class="absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-preto to-transparent lg:block"></div>
+      </div>
+
+      <div class="mx-auto flex min-h-[calc(100svh-74px)] max-w-7xl flex-col justify-end px-6 pb-10 pt-56 sm:px-10 lg:justify-center lg:py-24">
+        <div class="max-w-[38rem]">
+          <h1 class="hero-item serifa text-[clamp(2.05rem,8.4vw,4.5rem)] leading-[1.1] text-osso">
+            <span class="block whitespace-nowrap">A melhor barbearia</span>
+            <span class="block whitespace-nowrap">de <em class="italic neon-leve">{e.cidade}</em></span>
+          </h1>
+          <p class="hero-item mt-5 max-w-[40ch] text-[15px] leading-relaxed text-osso-2/85 sm:text-[17px]">
+            {x.heroSub || e.subtitulo}
+          </p>
+          <div class="hero-item mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+            <a href={agenda} {...ext} class="btn-primario">Agendar horário</a>
+            <a href="#servicos" class="btn-linha">Ver serviços e preços</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa -->
+    <div class="linha overflow-hidden border-y py-6" aria-hidden="true">
+      <div class="faixa">
+        {[0, 1].map(() => marquee.concat(marquee).map((t) => (
+          <span class="flex items-center gap-10 px-5 sm:px-10">
+            <span class="display text-xl tracking-[0.2em] text-cinza sm:text-2xl">{t}</span>
+            <span class="size-1.5 rounded-full bg-vermelho"></span>
+          </span>
+        )))}
+      </div>
+    </div>
+
+    <!-- Números / A barbearia -->
+    <section class="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-10 sm:py-32 lg:grid-cols-2 lg:items-center lg:gap-20" data-section>
+      <div class="relative" data-reveal>
+        <div class="w-[82%] overflow-hidden">
+          <img src={foto(e.fotos.estudio)} alt={`Atendimento descontraído na ${e.nome}`} width="1086" height="1448" loading="lazy"
+            class="foto-real aspect-[3/4] w-full object-cover object-top" />
+        </div>
+        <div class="absolute bottom-[-8%] right-0 w-[48%] overflow-hidden border-[6px] border-preto shadow-2xl" data-parallax="-24">
+          <img src={foto(e.fotos.detalhe)} alt={`Cliente atendido na ${e.nome}`} width="1000" height="1333" loading="lazy"
+            class="foto-real aspect-[3/4] w-full object-cover object-center" />
+        </div>
+        {anos > 0 && <span class="display tabular pointer-events-none absolute -top-8 right-4 select-none text-[7rem] text-white/10 sm:text-[10rem]" aria-hidden="true">{e.desde}</span>}
+      </div>
+      <div class="pt-6 lg:pt-0">
+        <p class="rotulo" data-reveal>A barbearia</p>
+        <h2 class="display mt-5 text-[2.6rem] sm:text-6xl" data-reveal>Quem vem aqui <span class="italico text-vermelho">sempre volta</span></h2>
+        <p class="mt-6 max-w-lg leading-[1.85] text-cinza-claro" data-reveal>
+          {anos > 0 ? `Há ${anos} anos cortando cabelo e fazendo barba em ${e.cidade}.` : `Barbearia em ${local}.`} Atendimento sem correria, com hora marcada,
+          e um lugar onde dá gosto esperar a sua vez. Não é a gente que diz: são {e.avaliacoes} avaliações no Google com nota {e.nota}.
+        </p>
+        <dl class="linha mt-10 grid grid-cols-3 gap-4 border-t pt-8" data-reveal>
+          <div>
+            <dt class="sr-only">Nota</dt>
+            <dd class="display tabular text-4xl text-osso sm:text-5xl">{e.nota}</dd>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.2em] text-vermelho">nota no Google</p>
+          </div>
+          <div>
+            <dt class="sr-only">Avaliações</dt>
+            <dd class="display tabular text-4xl text-osso sm:text-5xl"><span class="conta" data-alvo={e.avaliacoes}>{e.avaliacoes}</span></dd>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.2em] text-vermelho">avaliações</p>
+          </div>
+          <div>
+            <dt class="sr-only">Tempo</dt>
+            <dd class="display tabular text-4xl text-osso sm:text-5xl">{anos > 0 ? <><span class="conta" data-alvo={anos}>{anos}</span> anos</> : "Hora"}</dd>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.2em] text-vermelho">{anos > 0 ? `desde ${e.desde}` : "marcada"}</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="mx-auto max-w-7xl px-5 pb-20 sm:px-10 sm:pb-32" data-section>
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <p class="rotulo" data-reveal>Serviços</p>
+          <h2 class="display mt-5 text-[2.6rem] sm:text-6xl" data-reveal>O que a gente <span class="italico text-vermelho">faz</span></h2>
+        </div>
+        <p class="max-w-sm leading-relaxed text-cinza-claro lg:text-right" data-reveal>
+          {x.tabela ? "Os mais pedidos. A tabela completa está logo abaixo." : "Escolha o serviço e chame no WhatsApp. Os valores a gente passa na hora."}
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        {e.modalidades.map((m) => (
+          <a href={x.agendamento || wa(`Oi! Vi o site da ${e.nome} e quero marcar: ${m.nome}.`)} {...ext}
+            class="group relative flex flex-col border border-transparent bg-preto transition-colors duration-300 hover:border-vermelho/60" data-reveal>
+            <div class="relative overflow-hidden bg-grafite-2">
+              <img src={foto(m.foto)} alt={`${m.nome} na ${e.nome}`} loading="lazy" class="foto-real aspect-[4/5] w-full object-cover object-top" style={(m as any).posicao ? `object-position: ${(m as any).posicao}` : undefined} />
+            </div>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <svg viewBox="0 0 24 24" class="size-7 fill-none stroke-vermelho" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={icone((m as any).icone)} />
+              <h3 class="display mt-5 text-[1.7rem] tracking-[0.08em]">{m.nome}</h3>
+              <p class="mt-2 flex-1 text-[14px] leading-relaxed text-cinza-claro">{m.texto}</p>
+              <p class="linha mt-6 flex items-center justify-between border-t pt-5 text-[11px] uppercase tracking-[0.2em]">
+                <span class="flex items-baseline gap-3">
+                  {(m as any).preco
+                    ? <><span class="display tabular text-2xl tracking-normal text-osso">{(m as any).preco}</span>{(m as any).tempo && <span class="tabular text-cinza">{(m as any).tempo}</span>}</>
+                    : <span class="text-vermelho">Marcar horário</span>}
+                </span>
+                <span class="text-vermelho transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {x.tabela && (
+        <div class="mt-16" data-reveal>
+          <h3 class="display text-3xl tracking-[0.08em]">Tabela <span class="italico text-vermelho">completa</span></h3>
+          <ul class="mt-6 grid gap-x-12 sm:grid-cols-2">
+            {x.tabela.map((s: any) => (
+              <li class="linha -mx-2 flex items-baseline gap-3 border-b px-2 py-4 transition-colors duration-200 hover:bg-grafite/70">
+                <span class="min-w-0 flex-1 text-[15px] leading-snug text-osso-2 sm:flex-none">{s.nome}</span>
+                <span class="hidden min-w-6 flex-1 border-b border-dotted border-cinza/40 sm:block"></span>
+                {s.tempo && <span class="tabular w-14 shrink-0 whitespace-nowrap text-right text-xs text-cinza">{s.tempo}</span>}
+                <span class="display tabular w-[4.6rem] shrink-0 whitespace-nowrap text-right text-xl tracking-normal text-osso">{s.preco}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={agenda} {...ext} class="btn-linha mt-8">Agendar horário</a>
+        </div>
+      )}
+    </section>
+
+    <!-- Avaliações: cards reais do Google, com foto, nome e link para o perfil de quem avaliou -->
+    {e.depoimentos.length > 0 && (
+      <section id="avaliacoes" class="linha border-t py-20 sm:py-28" data-section>
+        <div class="mx-auto max-w-7xl px-5 sm:px-10">
+          <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p class="rotulo" data-reveal>Avaliações no Google</p>
+              <h2 class="display mt-5 text-[2.6rem] sm:text-6xl" data-reveal>Quem foi, <span class="italico text-vermelho">conta</span></h2>
+            </div>
+            <a href={x.linkAvaliacoes} target="_blank" rel="noopener" data-reveal
+              class="linha group inline-flex w-fit items-center gap-5 border bg-grafite px-5 py-4 transition hover:border-white/40">
+              <span class="display tabular text-5xl leading-none text-osso">{e.nota}</span>
+              <span class="flex flex-col gap-1">
+                <span class="estrelas text-base" aria-label={`Nota ${e.nota} de 5`}>★★★★★</span>
+                <span class="flex items-center gap-2 text-[13px] text-cinza-claro">
+                  <svg viewBox="0 0 24 24" class="size-3.5 shrink-0" aria-hidden="true" set:html={googleG} />
+                  {e.avaliacoes} avaliações
+                </span>
+              </span>
+              <span class="text-cinza-claro transition group-hover:translate-x-0.5 group-hover:text-osso" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <ul class="rolagem -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
+            {e.depoimentos.map((d: any) => (
+              <li class="w-[86%] shrink-0 snap-center sm:w-auto" data-reveal>
+                <a href={d.link || x.linkAvaliacoes} target="_blank" rel="noopener"
+                  class="linha group flex h-full flex-col border bg-grafite p-6 transition-colors duration-300 hover:border-white/35 sm:p-7"
+                  aria-label={`Ver a avaliação de ${d.nome} no Google`}>
+                  <div class="flex items-center gap-3.5">
+                    <img src={d.foto} alt="" width="44" height="44" loading="lazy" class="size-11 shrink-0 rounded-full object-cover" />
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-[15px] font-semibold text-osso">{d.nome}</p>
+                      <p class="text-[12px] text-cinza">Avaliação no Google</p>
+                    </div>
+                    <svg viewBox="0 0 24 24" class="size-5 shrink-0" aria-hidden="true" set:html={googleG} />
+                  </div>
+                  <p class="estrelas mt-5 text-[15px]" aria-label="5 estrelas">★★★★★</p>
+                  <blockquote class="mt-3 flex-1 text-[15px] leading-relaxed text-osso-2">{d.texto}</blockquote>
+                  <span class="mt-6 text-[11px] uppercase tracking-[0.2em] text-cinza-claro transition group-hover:text-osso">Ver no Google ↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-center text-[12px] text-cinza sm:hidden" aria-hidden="true">Arraste para o lado para ver mais</p>
+
+          {x.linkAvaliacoes && (
+            <div class="mt-10 flex justify-center" data-reveal>
+              <a href={x.linkAvaliacoes} target="_blank" rel="noopener" class="btn-linha">Ler as {e.avaliacoes} avaliações no Google <span aria-hidden="true">↗</span></a>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- A casa -->
+    <section id="casa" class="bg-grafite py-20 sm:py-32" data-section>
+      <div class="mx-auto max-w-7xl px-5 sm:px-10">
+        <div class="text-center">
+          <p class="rotulo" data-reveal>A casa</p>
+          <h2 class="display mt-5 text-[2.6rem] sm:text-6xl" data-reveal>Um lugar pra <span class="italico text-vermelho">esperar</span> sem pressa</h2>
+        </div>
+
+        {x.videoCasa ? (
+          <div class="mt-12 grid gap-5 lg:grid-cols-[292px_1fr] lg:items-stretch">
+            <div class="relative mx-auto aspect-[9/16] w-full max-w-[292px] overflow-hidden border border-white/15 bg-preto shadow-2xl lg:mx-0 lg:aspect-auto lg:h-[520px]" data-reveal>
+              <video src={x.videoCasa.src} poster={x.videoCasa.capa} autoplay muted loop playsinline preload="metadata"
+                class="size-full object-cover" aria-label={x.videoCasa.legenda}></video>
+              <span class="pointer-events-none absolute bottom-3 left-3 bg-preto/75 px-2.5 py-1 text-[10px] tracking-[0.14em] text-osso-2 backdrop-blur-sm">
+                @{e.instagram} · Atendimentos
+              </span>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:h-[520px] lg:gap-5">
+              <div class="group overflow-hidden bg-grafite-2" data-reveal>
+                <img src={foto(galeria[0])} alt={`Salão da ${e.nome}`} width="600" height="600" loading="lazy"
+                  class="foto-real aspect-[4/5] size-full object-cover object-center lg:aspect-auto" />
+              </div>
+              <div class="group overflow-hidden bg-grafite-2" data-reveal>
+                <img src={foto(galeria[1])} alt={`Atendimento na ${e.nome}`} width="720" height="1280" loading="lazy"
+                  class="foto-real aspect-[4/5] size-full object-cover object-top lg:aspect-auto" />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div class="mt-12 grid gap-3 sm:grid-cols-12 sm:gap-5">
+            <img src={foto(galeria[0])} alt={`Ambiente da ${e.nome}`} loading="lazy" class="foto-real aspect-[4/3] w-full object-cover sm:col-span-7 sm:aspect-auto sm:h-[30rem]" data-reveal />
+            <div class="grid gap-3 sm:col-span-5 sm:gap-5">
+              <img src={foto(galeria[1])} alt="Atendimento na barbearia" loading="lazy" class="foto-real aspect-[16/10] w-full object-cover object-top sm:aspect-auto sm:h-[14.4rem]" data-reveal />
+              <img src={foto(galeria[2])} alt="Detalhe do atendimento" loading="lazy" class="foto-real aspect-[16/10] w-full object-cover object-top sm:aspect-auto sm:h-[14.4rem]" data-reveal />
+            </div>
+          </div>
+        )}
+
+        <ul class="mt-10 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {e.diferenciais.map((d) => (
+            <li class="flex items-center gap-4 bg-grafite p-5 text-[15px] text-osso-2" data-reveal>
+              <span class="size-1.5 shrink-0 rotate-45 bg-vermelho" aria-hidden="true"></span>{d}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Marcar horário: monta a mensagem e abre o WhatsApp -->
+    <section id="contato" class="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-10 sm:py-32 lg:grid-cols-2 lg:items-center" data-section>
+      <div class="relative hidden lg:block" data-reveal>
+        <div class="overflow-hidden">
+          <img src={foto(x.fotos.contato || e.fotos.estudio)} alt={`Atendimento na ${e.nome}`} width="720" height="1280" loading="lazy"
+            class="foto-real h-[34rem] w-full object-cover object-top" />
+        </div>
+        <span class="pointer-events-none absolute inset-0 translate-x-5 translate-y-5 border border-vermelho/60" aria-hidden="true"></span>
+      </div>
+      <div>
+        <p class="rotulo" data-reveal>Marcar horário</p>
+        <h2 class="display mt-5 text-[2.6rem] sm:text-6xl" data-reveal>Garanta o seu <span class="italico text-vermelho">corte</span></h2>
+        <p class="mt-5 max-w-md leading-relaxed text-cinza-claro" data-reveal>Preencha e a mensagem já chega pronta no nosso WhatsApp. É só confirmar o horário.</p>
+        <form id="form" class="mt-10 grid gap-7" data-reveal>
+          <label class="grid gap-2 text-[10px] uppercase tracking-[0.24em] text-cinza-claro">Seu nome
+            <input name="nome" required autocomplete="given-name" placeholder="Como podemos te chamar?"
+              class="linha border-b bg-transparent py-3 text-base normal-case tracking-normal text-osso placeholder:text-cinza focus:border-vermelho focus:outline-none" />
+          </label>
+          <div class="grid gap-7 sm:grid-cols-2">
+            <label class="grid gap-2 text-[10px] uppercase tracking-[0.24em] text-cinza-claro">Serviço
+              <select name="servico" class="campo-select linha border-b bg-transparent py-3 text-base normal-case tracking-normal text-osso focus:border-vermelho focus:outline-none">
+                {e.modalidades.map((m) => <option>{m.nome}</option>)}
+              </select>
+            </label>
+            <label class="grid gap-2 text-[10px] uppercase tracking-[0.24em] text-cinza-claro">Melhor período
+              <select name="periodo" class="campo-select linha border-b bg-transparent py-3 text-base normal-case tracking-normal text-osso focus:border-vermelho focus:outline-none">
+                <option>Manhã</option><option>Tarde</option><option>Noite</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn-primario mt-2 w-full"><span>Enviar pelo WhatsApp</span><span aria-hidden="true">→</span></button>
+          <p id="form-status" class="hidden text-xs tracking-wide text-vermelho" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Horários e local -->
+    <section id="horarios" class="linha grid border-t lg:grid-cols-2" data-section>
+      <div class="px-5 py-16 sm:px-10 sm:py-24 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
+        <p class="rotulo">Horários</p>
+        {e.horarios.length > 0 ? (
+          <dl class="mt-8 divide-y divide-white/10">
+            {e.horarios.map((h) => (
+              <div class="flex justify-between gap-4 py-4">
+                <dt class="text-cinza-claro">{h.dias}</dt>
+                <dd class={`tabular ${h.horas === "Fechado" ? "text-cinza" : "text-osso"}`}>{h.horas}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p class="mt-8 text-lg text-cinza-claro">Chame no WhatsApp para ver os horários livres.</p>
+        )}
+        {x.pagamento && <p class="mt-6 text-sm text-cinza-claro">Pagamento: {x.pagamento.join(", ")}</p>}
+        <p class="rotulo mt-12">Endereço</p>
+        <p class="mt-5 max-w-sm text-lg leading-snug">{e.endereco}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={rota} target="_blank" rel="noopener" class="btn-linha">Como chegar</a>
+          {e.instagram && <a href={`https://instagram.com/${e.instagram}`} target="_blank" rel="noopener" class="btn-linha">@{e.instagram}</a>}
+        </div>
+      </div>
+      <iframe src={mapa} title={`Mapa da ${e.nome}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        class="h-80 w-full grayscale invert-[0.9] hue-rotate-180 lg:h-full"></iframe>
+    </section>
+
+    <!-- Dúvidas -->
+    <section id="duvidas" class="bg-grafite" data-section>
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-10 sm:py-28 lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <div>
+          <p class="rotulo" data-reveal>Dúvidas</p>
+          <h2 class="display mt-5 text-[2.6rem] sm:text-6xl" data-reveal>Antes de <span class="italico text-vermelho">vir</span></h2>
+        </div>
+        <div class="mt-10 divide-y divide-white/10 border-y border-white/10 lg:mt-0" data-reveal>
+          {e.faq.map((f) => (
+            <details class="group py-6">
+              <summary class="flex items-center justify-between gap-6 text-lg transition hover:text-vermelho">{f.p}<span class="mais text-2xl text-vermelho transition">+</span></summary>
+              <p class="mt-3 leading-relaxed text-cinza-claro">{f.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+    <!-- Curso e Formação -->
+    {x.curso && (
+      <section id="curso" class="mx-auto max-w-7xl px-5 py-20 sm:px-10 sm:py-32" data-section>
+        <div class="relative flex flex-col gap-10 overflow-hidden border border-white/15 bg-grafite p-6 sm:p-12 lg:flex-row lg:items-start lg:justify-between" data-reveal>
+          {x.curso.video && (
+            <div class="mx-auto aspect-[9/16] w-[260px] shrink-0 overflow-hidden border border-white/20 bg-preto shadow-2xl sm:w-[280px] lg:order-2 lg:mx-0">
+              <video src={x.curso.video} poster={x.curso.capa} controls playsinline preload="metadata"
+                class="size-full object-cover" aria-label="Vídeo sobre o curso de barbeiro da Vila Branca"></video>
+            </div>
+          )}
+          <div class="max-w-2xl lg:order-1">
+            <p class="rotulo">Curso</p>
+            <h2 class="display mt-4 text-4xl sm:text-5xl">{x.curso.titulo}</h2>
+            <p class="mt-4 leading-relaxed text-cinza-claro">{x.curso.texto}</p>
+
+            {x.curso.topicos?.length > 0 && (
+              <div class="mt-7 border-t border-white/10 pt-6">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-osso">O que você vai aprender</p>
+                <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+                  {x.curso.topicos.map((t: any) => (
+                    <li class="flex items-start gap-3">
+                      <span class="mt-2 size-1.5 shrink-0 rotate-45 bg-vermelho" aria-hidden="true"></span>
+                      <div>
+                        <p class="text-sm font-semibold text-osso">{t.titulo}</p>
+                        <p class="mt-0.5 text-xs leading-relaxed text-cinza-claro">{t.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <a href={wa(x.curso.mensagem || "Oi! Quero saber do curso de barbeiro.")} target="_blank" rel="noopener" class="btn-primario mt-8 w-full sm:w-auto"><span>Quero saber do curso</span><span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        {x.curso.fotos?.length > 0 && (
+          <div class="mt-8 grid gap-6 border-t border-white/10 pt-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <div class="lg:col-span-4">
+              <p class="rotulo">Formação em visagismo</p>
+              <p class="mt-4 text-[15px] leading-relaxed text-cinza-claro">{x.curso.eventoLegenda}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 lg:col-span-8">
+              <div class="group overflow-hidden bg-grafite-2">
+                <img src={x.curso.fotos[0]} alt="Formação em visagismo da Barbearia Vila Branca no Reino Experience em Natal - RN" loading="lazy"
+                  class="foto-real aspect-[4/5] w-full object-cover object-top" />
+              </div>
+              {x.curso.fotos[1] && (
+                <div class="group overflow-hidden bg-grafite-2">
+                  <img src={x.curso.fotos[1]} alt="Atualização profissional da Barbearia Vila Branca em evento de visagismo" loading="lazy"
+                    class="foto-real aspect-[4/5] w-full object-cover object-top" />
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+    )}
+
+  </main>
+
+  <footer class="linha border-t px-5 pb-28 pt-12 sm:px-10 sm:pb-12">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="flex items-start gap-4">
+        {x.logo && <img src={x.logo} alt={`Logo da ${e.nome}`} width="48" height="48" loading="lazy" class="h-12 w-auto shrink-0" />}
+        <div>
+          <p class="display text-3xl tracking-[0.12em]">{e.nome}</p>
+          <p class="mt-2 text-sm text-cinza">{e.endereco}</p>
+          {e.horarios.length > 0 && (
+            <p class="mt-1 text-xs text-cinza-claro">Seg a Sex 8h às 20h · Sáb 8h às 18h</p>
+          )}
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-[0.2em] text-cinza-claro">
+        <a href="#servicos" class="transition hover:text-vermelho">Serviços</a>
+        <a href="#avaliacoes" class="transition hover:text-vermelho">Avaliações</a>
+        <a href="#casa" class="transition hover:text-vermelho">A casa</a>
+        <a href="#horarios" class="transition hover:text-vermelho">Horários</a>
+        {x.curso && <a href="#curso" class="transition hover:text-vermelho">Curso</a>}
+      </div>
+      <a href={agenda} {...ext} class="btn-linha w-fit">Marcar horário</a>
+    </div>
+  </footer>
+
+  <!-- Botão fixo no celular -->
+  <a href={agenda} {...ext} id="flutuante" aria-label="Agendar horário"
+    class="pointer-events-none pulsar fixed bottom-4 left-1/2 z-40 -translate-x-1/2 translate-y-24 bg-vermelho px-5 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-osso opacity-0 shadow-lg transition duration-300 sm:hidden">
+    {x.agendamento ? "Agendar horário" : "Marcar horário pelo WhatsApp"}
+  </a>
+
+  <!-- WhatsApp flutuante: sempre visível, no celular e no computador -->
+  <a href={waHorario} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"
+    class="fixed bottom-3 right-3 z-40 hidden size-14 items-center justify-center sm:inline-flex rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition hover:scale-105 sm:bottom-6 sm:right-6 sm:size-16">
+    <svg viewBox="0 0 32 32" class="size-8 fill-current sm:size-9" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.03 12.03 0 0 0 3.87.64C22.67 28.07 28 22.69 28 16.06 28 9.4 22.68 3 16.04 3zm0 22.04c-1.2 0-2.37-.2-3.47-.6l-.5-.18-4.85.93.96-4.72-.2-.5a9.96 9.96 0 0 1-1.58-5.4c0-5.5 4.5-9.97 10.04-9.97 5.55 0 10.03 4.4 10.03 9.9 0 5.5-4.5 10.54-10.03 10.54zm5.5-7.5c-.3-.15-1.8-.9-2.08-1-.28-.1-.48-.15-.68.15-.2.3-.78 1-.96 1.2-.17.2-.35.22-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.68-2.1-.17-.3-.02-.47.13-.62.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.65-.93-2.25-.25-.6-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.7.3 1.27.5 1.7.63.72.23 1.37.2 1.88.12.58-.08 1.8-.74 2.05-1.45.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35z"/></svg>
+  </a>
+
+  <!-- Interações essenciais (independentes de CDN) -->
+  <script define:vars={{ numero: e.whatsapp, casa: e.nome }}>
+    const form = document.getElementById("form");
+    const formStatus = document.getElementById("form-status");
+    form?.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const d = new FormData(ev.target);
+      const linhas = [
+        `Oi! Me chamo ${d.get("nome")} e vi o site da ${casa}.`,
+        `Quero marcar: ${d.get("servico")}.`,
+        `Melhor período: ${d.get("periodo")}`,
+      ];
+      if (formStatus) {
+        formStatus.textContent = "Abrindo WhatsApp com sua mensagem...";
+        formStatus.classList.remove("hidden");
+      }
+      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
+    });
+
+    // Menu mobile
+    const menuBtn = document.getElementById("menu-btn");
+    const menuMobile = document.getElementById("menu-mobile");
+    const fecharMenu = () => {
+      menuBtn?.setAttribute("aria-expanded", "false");
+      menuMobile?.classList.add("hidden");
+    };
+    menuBtn?.addEventListener("click", () => {
+      const aberto = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", aberto ? "false" : "true");
+      menuMobile?.classList.toggle("hidden", aberto);
+    });
+    menuMobile?.querySelectorAll("a").forEach((a) => a.addEventListener("click", fecharMenu));
+
+    // Barra flutuante mobile + barra de progresso
+    const fl = document.getElementById("flutuante");
+    const contato = document.getElementById("contato");
+    const prog = document.getElementById("progresso-leitura");
+    const rolar = () => {
+      if (prog) {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        prog.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+      }
+      if (fl && contato) {
+        const r = contato.getBoundingClientRect();
+        const on = scrollY > innerHeight * 0.8 && (r.top > innerHeight * 0.7 || r.bottom < 0);
+        fl.classList.toggle("opacity-0", !on);
+        fl.classList.toggle("translate-y-24", !on);
+        fl.classList.toggle("pointer-events-none", !on);
+      }
+    };
+    addEventListener("scroll", rolar, { passive: true });
+    rolar();
+
+  </script>
+
+  <!-- Coreografia GSAP + Lenis (apenas quando motion não está reduzido) -->
+  <script type="module">
+    const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduzido) {
+      try {
+        const [{ default: gsap }, { default: ScrollTrigger }, { default: Lenis }] = await Promise.all([
+          import("https://cdn.jsdelivr.net/npm/gsap@3.12.7/+esm"),
+          import("https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger/+esm"),
+          import("https://cdn.jsdelivr.net/npm/lenis@1.1.20/+esm"),
+        ]);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        document.documentElement.classList.add("lenis-ativo");
+
+        lenis.on("scroll", ScrollTrigger.update);
+        const tick = (time) => lenis.raf(time * 1000);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
+
+        // Âncoras suaves integradas ao Lenis
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener("click", (ev) => {
+            const href = link.getAttribute("href");
+            if (!href || href === "#") return;
+            const alvo = document.querySelector(href);
+            if (alvo) {
+              ev.preventDefault();
+              lenis.scrollTo(alvo, { offset: -80 });
+            }
+          });
+        });
+
+        // Coreografia do Hero (conteúdo permanece legível desde o primeiro frame)
+        const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        heroTl
+          .from(".hero-media", { scale: 1.06, duration: 1.25, clearProps: "transform" }, 0)
+          .from(".hero-item", { y: 18, opacity: 0.25, duration: 0.75, stagger: 0.09, clearProps: "transform,opacity" }, 0.08);
+
+        // Coreografia seção a seção
+        document.querySelectorAll("[data-section]").forEach((sec) => {
+          const itens = sec.querySelectorAll("[data-reveal]");
+          if (!itens.length) return;
+          gsap.from(itens, {
+            y: 22,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: sec, start: "top 84%", once: true },
+          });
+        });
+
+        // Contadores numéricos
+        document.querySelectorAll(".conta").forEach((el) => {
+          const alvo = Number(el.dataset.alvo);
+          if (!alvo) return;
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: alvo,
+            duration: 1.3,
+            ease: "power2.out",
+            onUpdate: () => { el.textContent = String(Math.round(obj.val)); },
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          });
+        });
+
+        // Parallax contido apenas em desktop
+        const mm = gsap.matchMedia();
+        mm.add("(min-width: 1024px)", () => {
+          document.querySelectorAll("[data-parallax]").forEach((el) => {
+            const dist = Number(el.dataset.parallax) || -20;
+            gsap.to(el, {
+              y: dist,
+              ease: "none",
+              scrollTrigger: { trigger: el.parentElement || el, start: "top bottom", end: "bottom top", scrub: true },
+            });
+          });
+        });
+
+        document.fonts?.ready?.then(() => ScrollTrigger.refresh());
+
+        const limpar = () => {
+          gsap.ticker.remove(tick);
+          mm.revert();
+          ScrollTrigger.getAll().forEach((t) => t.kill());
+          lenis.destroy();
+          document.documentElement.classList.remove("lenis-ativo");
+        };
+        addEventListener("pagehide", limpar, { once: true });
+      } catch {
+        // Fallback silencioso: página e interações essenciais já funcionam sem o CDN
+      }
+    }
+  </script>
+</body>
+</html>
